@@ -1,0 +1,59 @@
+name: MCSREloBot
+version: ${project.version}
+main: com.mcsrelobot.McsrEloBotPlugin
+api-version: '1.20'
+description: MCSR Ranked stats in chat - /elo, /pb, /today (+elo chat aliases)
+author: eldor
+softdepend: [LuckPerms]
+
+commands:
+  elo:
+    description: Show MCSR Ranked elo summary for a player
+    usage: /elo [username]
+    permission: mcsrelobot.elo
+    permission-message: You don't have permission to use /elo.
+  pb:
+    description: Show MCSR Ranked personal bests for a player
+    usage: /pb [username]
+    permission: mcsrelobot.pb
+    permission-message: You don't have permission to use /pb.
+  today:
+    description: Show today's MCSR Ranked session stats for a player
+    usage: /today [username]
+    permission: mcsrelobot.today
+    permission-message: You don't have permission to use /today.
+  mcsrelo:
+    description: MCSREloBot admin commands
+    usage: /mcsrelo <reload>
+    # Permission checked in-code so LuckPerms can grant individual admin.* nodes
+    permission-message: You don't have permission to manage MCSREloBot.
+
+permissions:
+  mcsrelobot.use:
+    description: Use all MCSREloBot stat commands (/elo, /pb, /today and chat aliases)
+    default: true
+    children:
+      mcsrelobot.elo: true
+      mcsrelobot.pb: true
+      mcsrelobot.today: true
+  mcsrelobot.elo:
+    description: Use /elo and +elo
+    default: true
+  mcsrelobot.pb:
+    description: Use /pb and +pb
+    default: true
+  mcsrelobot.today:
+    description: Use /today and +today
+    default: true
+  mcsrelobot.bypass.cooldown:
+    description: Skip the command cooldown
+    default: op
+  mcsrelobot.admin:
+    description: Full MCSREloBot admin access
+    default: op
+    children:
+      mcsrelobot.admin.reload: true
+      mcsrelobot.bypass.cooldown: true
+  mcsrelobot.admin.reload:
+    description: Reload MCSREloBot config (/mcsrelo reload)
+    default: op

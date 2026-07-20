@@ -1,0 +1,39 @@
+# MCSREloBot configuration
+
+# Allow +elo / +pb / +today in normal chat in addition to the slash commands.
+chat-aliases-enabled: true
+
+# Prefix for the chat aliases (e.g. "+" means players type "+elo Feinberg").
+chat-prefix: "+"
+
+# Seconds a player must wait between stat commands (mcsrelobot.bypass.cooldown skips this).
+cooldown-seconds: 5
+
+# Seconds to cache MCSR Ranked API responses per player name.
+# The API is limited to 500 requests / 10 minutes, keep this at 30+ on busy servers.
+cache-seconds: 60
+
+# Timezone used to decide what counts as "today" for /today (e.g. UTC, America/New_York).
+today-timezone: "UTC"
+
+# true  = responses are broadcast to the whole server (Twitch-bot style)
+# false = responses only go to whoever ran the command
+broadcast: true
+
+messages:
+  prefix: "&8[&aMCSR&8]&r "
+  # Placeholders: {player} {elo} {peak} {rank} {lbrank} {wins} {losses} {winrate}
+  #               {matches} {pb} {avg} {ffrate}
+  elo-format: "&a{player}&7 Elo: &f{elo}&7 (Peak {peak}) &8•&7 &f{rank}&7 (#{lbrank}) &8•&7 W/L &f{wins}/{losses}&7 ({winrate}%) &8•&7 &f{matches}&7 Matches &8•&7 &f{pb}&7 pb ({avg} avg) &8•&7 {ffrate}% FF Rate"
+  # Placeholders: {player} {season_pb} {alltime_pb} {casual_pb}
+  pb-format: "&a{player}&7 PB: &f{season_pb}&7 (Season) &8•&7 &f{alltime_pb}&7 (All-Time) &8•&7 Casual: &f{casual_pb}"
+  # Placeholders: {player} {wins} {losses} {elo_change} {elo} {matches} {best}
+  today-format: "&a{player}&7 Today: &f{wins}W/{losses}L&7 &8•&7 &f{elo_change}&7 Elo ({elo} now) &8•&7 &f{matches}&7 Matches &8•&7 Best: &f{best}"
+  today-no-matches: "&a{player}&7 has not played any ranked matches today."
+  player-not-found: "&cPlayer &f{player}&c was not found on MCSR Ranked."
+  unranked: "&a{player}&7 has not completed placement matches this season."
+  api-error: "&cCould not reach the MCSR Ranked API. Try again in a moment."
+  cooldown: "&cPlease wait {seconds}s before using another stats command."
+  no-permission: "&cYou don't have permission to use this command."
+  console-needs-name: "&cConsole must specify a username, e.g. /elo Feinberg"
+  reloaded: "&aMCSREloBot config reloaded."
